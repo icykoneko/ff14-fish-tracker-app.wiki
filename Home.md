@@ -1,0 +1,2 @@
+# Welcome to my FF14 Fish Tracker
+This project was inspired by a sightseeing log helper app which would display the next time specific weather conditions would occur. In addition, no other trackers seemed to indicate how rare any fish was, so when first starting out, there might be dozens of big fish up at any given moment. The question is, which one should you really be going for. If Bobgoblin Bass is up, you wanna catch him! This tracker sorts fish by their overall uptime, hopefully helping you from missing a rare fish.
