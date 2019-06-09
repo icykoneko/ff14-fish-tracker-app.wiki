@@ -39,11 +39,7 @@ See the `private/fishDataTemplate.yaml` file for a copy-paste starter template. 
   snagging:
 # This is required for spearfishing. Must be: `Small`, `Normal`, or `Large`.
   gig:
-# While not visible at the moment, if the fish requires a folklore item, set `true`.
-  folklore: false
-# If the Fish Eyes buff is required, set `true`.
-# (TODO: This may change to an integer representing the buff duration as many fish
-#        are known to overlap)
+# If the Fish Eyes buff is required, set to the number of seconds the buff lasts.
   fishEyes: false
 # The patch number the fish was introduced in.
 # Use the format: `E.P` where E = expansion, and P = single-digit patch number.
