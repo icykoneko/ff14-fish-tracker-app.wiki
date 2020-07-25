@@ -1,0 +1,55 @@
+# How many times has Ruby Dragon been up?
+Really, you wanna know this?  So, it's a pain to do, but the site will allow for it hahaha. You'll have to time travel a bit, but here's how:
+
+```javascript
+// DO THIS ONCE!!!
+let origDateNow = Date.now;
+let startDate = new Date(Date.UTC(2019, 2, 1))
+var dateOffset = origDateNow() - startDate;
+// First, clear out the existing weather data.
+weatherService.__weatherData = [];
+// Next, clear out the catchable ranges for ALL fish!
+_(Fishes).each(fish => {
+  fish.catchableRanges = [];
+});
+// Before resetting the Date.now() function, we need to insert the
+// previous period forecast. The events are still wired up!
+prevPeriod = startOfPeriod(dateFns.utc.subHours(eorzeaTime.toEorzea(startDate), 8));
+weatherService.insertForecast(prevPeriod, weatherService.calculateForecastTarget(eorzeaTime.toEarth(prevPeriod)));
+// Finally, override the Date.now() function. This will immediately force an update to catchable ranges
+// and weather forecasts.
+Date.now = () => { return origDateNow() - dateOffset };
+```
+Let the site update first... then continue:
+```javascript
+// Get The Ruby Dragon's Fish object.
+var fish = _(Fishes).findWhere({name: "The Ruby Dragon"});
+// STOP TIME NOW!
+var frozenTime = origDateNow() - dateOffset;
+Date.now = () => { return frozenTime };
+
+// Override the fish watcher's maximum window count.
+fishWatcher.maxWindows = 5000;
+```
+
+The last part is tricky due to infinite loop prevention.
+Keep running this until it stops generating new windows.
+```javascript
+while (true) {
+  fishWatcher.reinitRangesForFish(fish);
+  if (eorzeaTime.toEarth(+_(fish.catchableRanges).last().start()) > origDateNow()) {
+    // Stop now, we've gone past the present time.
+    break;
+  }
+}
+
+// Filter the catchable ranges to just those before right now.
+windows = fish.catchableRanges.filter(function (x) { return eorzeaTime.toEarth(+x.start()) < origDateNow() });
+```
+
+And there you have it!
+
+```javascript
+// Print each window's start time to the console.
+windows.forEach(function (x) { console.log( dateFns.format(eorzeaTime.toEarth(+x.start())) ); })
+```
