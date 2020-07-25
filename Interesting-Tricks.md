@@ -52,4 +52,9 @@ And there you have it!
 ```javascript
 // Print each window's start time to the console.
 windows.forEach(function (x) { console.log( dateFns.format(eorzeaTime.toEarth(+x.start())) ); })
+// Or, compute the total amount of time it's actually been up for.
+totalUptime = windows.reduce(function (a, x) {
+  return a + Math.ceil(x.asDuration().asMilliseconds() * EORZEA_TO_EARTH);
+}, 0);
+console.log("Fish has been up for:", moment.duration(totalUptime, 'ms').toString());
 ```
