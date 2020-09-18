@@ -58,3 +58,18 @@ totalUptime = windows.reduce(function (a, x) {
 }, 0);
 console.log("Fish has been up for:", moment.duration(totalUptime, 'ms').toString());
 ```
+
+# What fish will be up later
+Maybe you're planning a big fishing get-together, and want to know beginning at a certain time, what the fish windows look like. No problem!
+
+Just like before, we need to alias `Date.now()`, but this time, we don't have to clear the weather cache since we're going into the future.
+```javascript
+// DO THIS ONCE!!!
+let origDateNow = Date.now;
+// Pick a date in the future.
+let futureDate = new Date(2020, 8, 18, 19);  // 2020-09-18 7pm
+// And finally, override Date.now()
+Date.now = () => { return +futureDate }
+```
+Let that execute, and the weather service will take care of forcing a refresh of the fish windows.  Now you can see what'll be up at a specific time.
+You'll need to reload the page to restore everything back to normal.
