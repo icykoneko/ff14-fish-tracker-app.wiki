@@ -2,5 +2,12 @@ Often, I am asked to support niche features that maybe don't make sense for ever
 
 # Generating a list of bait needed to catch remaining fish:
 ```javascript
-_(ViewModel.fishEntries).chain().reject((fish) => fish.isCaught).map((fish) => fish.bait[0]).filter(x => x).map(x => x.name).unique().sort().value()
+_(ViewModel.fishEntries).chain()
+  .reject((fish) => fish.isCaught)
+  .map((fish) => fish.bait[0])
+  .filter(x => x)
+  .map(x => x.name)
+  .unique()
+  .sort()
+  .value()
 ```
