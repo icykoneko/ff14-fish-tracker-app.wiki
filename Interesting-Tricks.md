@@ -59,6 +59,25 @@ totalUptime = windows.reduce(function (a, x) {
 console.log("Fish has been up for:", moment.duration(totalUptime, 'ms').toString());
 ```
 
+Taking this further, you can also generate a table of windows that's sortable!
+```javascript
+windowsTbl = _(windows).map((cr,idx,crs) => {
+    let start = eorzeaTime.toEarth(+cr.start());
+    let end = eorzeaTime.toEarth(+cr.end());
+    let downtime = 0;
+    if (idx + 1 < crs.length) {
+        downtime = eorzeaTime.toEarth(+crs[idx+1].start()) - end;
+    }
+    return {
+        start: dateFns.format(start),
+        duration: moment.duration(Math.ceil(cr.asDuration().asMilliseconds() * EORZEA_TO_EARTH), 'ms').toString(),
+        downtime: moment.duration(downtime, 'ms').toString(),
+        downtimeValue: downtime,
+    };
+});
+console.table(windowsTbl);
+```
+
 # What fish will be up later
 Maybe you're planning a big fishing get-together, and want to know beginning at a certain time, what the fish windows look like. No problem!
 
