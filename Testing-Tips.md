@@ -35,3 +35,16 @@ weatherService.insertForecast(prevPeriod, weatherService.calculateForecastTarget
 // and weather forecasts.
 Date.now = () => { return origDateNow() - dateOffset };
 ```
+
+# Time Travel (Easy Method)
+So, I ended up actually including this in the site. You still have to use the dev console though.
+
+```javascript
+// Use EARTH date.
+CarbyUtils.timeTravel(Date.UTC(2021,0,18,0,0,0));
+// Or, convert Eorzea date.
+CarbyUtils.timeTravel(eorzeaTime.toEarth(Date.UTC(3017,1,26,23,45,0)));
+
+// After you're done playing Jojo, fix everything.
+CarbyUtils.restoreTime();
+```
