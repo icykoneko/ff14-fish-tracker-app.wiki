@@ -7,7 +7,10 @@ The `setFishConditions` function is very similar to how I actively manage minor 
 As an example, let's say I want to adjust the conditions for Cupfish to be Clear Skies -> Rain, only between 0800 and 1600. In the developer console, type:
 
 ```javascript
-CarbyUtils.setFishConditions("Cupfish", {previousWeatherSet: ["Clear Skies"], weatherSet: ["Rain"], startHour: 8, endHour: 16})
+CarbyUtils.setFishConditions("Cupfish", {
+  previousWeatherSet: ["Clear Skies"],
+  weatherSet: ["Rain"],
+  startHour: 8, endHour: 16} )
 ```
 
 The page will immediately update the information for Cupfish and recompute uptime, windows, etc. (Please remember, unless you had Cupfish included in the filter, it may not be displayed, but as soon as you do include it, it will have the adjusted information.)
