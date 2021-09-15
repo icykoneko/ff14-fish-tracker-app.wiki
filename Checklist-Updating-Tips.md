@@ -1,22 +1,17 @@
-Are you new to the Fish Tracker?  It's definitely a pain to try and find all the fish on the list, especially since it's constantly updating.  Luckily, if you've been tracking your progress with Teamcraft, you can transfer you progress to this site!
-
 # Importing from Teamcraft
 
-**NOTE:** This method **will replace** any progress you've saved on the Carby Fish Tracker. It will not modify your other settings for the site though. It's very important you follow the directions exactly.
+Importing from Teamcraft *will replace* any completion status you had on the Carby tracker. It will not replace any pinned fish settings, nor will it replace any filter settings or theme.
 
-* Log in to your Teamcraft profile.
-* Press `F12` to open the browser console.
-* Run the following command, and copy the result to notepad as plaintext:
-```javascript
-console.log("[" + JSON.parse(localStorage['auth:user']).gatheringLogProgression + "]")
-```
+1. From the FSH tab of the Log Tracker: https://ffxivteamcraft.com/log-tracker/FSH, click the button **Export Completion as JSON**. This will place text on your clipboard.
+2. Open Carbuncle Plushy's Fish Tracker, https://ff14fish.carbuncleplushy.com, and click the gears in the top-right to open **Advanced Settings**.
+3. Click the **Import Settings** button.
+4. Paste the text into the textbox below **Exported Data**, and then click **Load**.
 
-At this point, you should have a text block similar to this:
-```text
-[4869,4870,4776,4871,4872,4874,4876,4885,7707,7685,4873,4883,7678,5460,20216,20237,27417,27411,27415,27410,27418]
-```
+# Exporting to Teamcraft
 
-* Open the Carby Fish Tracker site
-* Click on the gears in the upper right menu, then **Import Settings**.
-* In the text box, paste the text you copied from Teamcraft.
-* Click **Load** and now the tracker will have replaced your progress with that of Teamcraft.
+1. From Carbuncle Plushy's Fish Tracker, https://ff14fish.carbuncleplushy.com, click the gears in the top-right to open **Advanced Settings**.
+2. Click the **Export Settings** button.
+3. Click the **Copy** button once to place the displayed text on your clipboard. *(There **will not** be a confirmation message displayed.)*
+4. Open Teamcraft and navigate to the FSH tab of the Log Tracker, https://ffxivteamcraft.com/log-tracker/FSH.
+5. Click the button **Import progress from Carbuncle Plushy**.
+6. Paste the text into the textbox, and then click **Submit**. *(It may take a moment, but you will see a message "Fishing log tracker updated successfully" when done.)*
