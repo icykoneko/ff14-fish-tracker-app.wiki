@@ -14,6 +14,7 @@ See the `private/fishDataTemplate.yaml` file for a copy-paste starter template. 
 #   Special nodes use the `GatheringPoint/GatheringPointBase` integer value.
   location:
 # The startHour and endHour define the fish's catchable window. Use 24-hour notation
+# You may use decimal, such as 23.5, to indicate 23:30.
   startHour: 0
   endHour: 24
 # If the fish depends upon a weather transition, `previousWeatherSet` is an array
@@ -33,15 +34,16 @@ See the `private/fishDataTemplate.yaml` file for a copy-paste starter template. 
 # Use `Item/Name` for the name. If the fish name has special characters, remember to properly escape it.
   predators:
     Bashful Batfish: 10
+# Include the number of seconds the intuition buff lasts for. This is used to calculate uptime
+# and for corner cases...
+  intuitionLength: 700
 # If known, specify `Powerful` or `Precision` for the hookset to use under Patience "buff".
   hookset:
 # If the Snagging buff is required, set `true`.
   snagging:
 # This is required for spearfishing. Must be: `Small`, `Normal`, or `Large`.
   gig:
-# If the Fish Eyes buff is required, set to the number of seconds the buff lasts.
-  fishEyes: false
 # The patch number the fish was introduced in.
-# Use the format: `E.P` where E = expansion, and P = single-digit patch number.
+# Use the format: `E.P` where E = expansion, and P = patch number.
   patch: 4.5
 ```
