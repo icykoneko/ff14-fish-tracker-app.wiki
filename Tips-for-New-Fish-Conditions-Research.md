@@ -36,5 +36,7 @@ For reference, here are the English names of weather types:
 * "Gloom"
 * "Umbral Wind"
 * "Umbral Static"
+* "Moon Dust"
+* "Astromagnetic Storm"
 
 You can always obtain the list of supported names by calling: `_(DATA.WEATHER_TYPES).map(x => x['name_en'])`
