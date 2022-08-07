@@ -79,6 +79,8 @@ console.table(windowsTbl);
 ```
 
 # What fish will be up later
+**NOTE:** You should just use the `CarbyUtils.timeTravel` command instead. It correctly manages the weather cache.
+
 Maybe you're planning a big fishing get-together, and want to know beginning at a certain time, what the fish windows look like. No problem!
 
 Just like before, we need to alias `Date.now()`, but this time, we don't have to clear the weather cache since we're going into the future.
