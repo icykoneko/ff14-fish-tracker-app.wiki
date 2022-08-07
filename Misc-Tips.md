@@ -11,3 +11,16 @@ _(ViewModel.fishEntries).chain()
   .sort()
   .value()
 ```
+
+# Generating a list of bait needed to catch pinned fish:
+This variation might be useful if planning a fishing trip, combined with the time travel command.  It's the same as above, but we change the first step to a filter on isPinned:
+```javascript
+_(ViewModel.fishEntries).chain()
+  .filter((fish) => fish.isPinned)
+  .map((fish) => fish.bait[0])
+  .filter(x => x)
+  .map(x => x.name)
+  .unique()
+  .sort()
+  .value()
+```
