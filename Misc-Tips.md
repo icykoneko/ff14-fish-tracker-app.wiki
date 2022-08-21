@@ -4,6 +4,7 @@ Often, I am asked to support niche features that maybe don't make sense for ever
 ```javascript
 _(ViewModel.fishEntries).chain()
   .reject((fish) => fish.isCaught)
+  .reduce((memo, fish) => _.union(memo, [fish], fish.intuitionEntries), [])
   .map((fish) => fish.bait[0])
   .filter(x => x)
   .map(x => x.name)
@@ -17,6 +18,7 @@ This variation might be useful if planning a fishing trip, combined with the tim
 ```javascript
 _(ViewModel.fishEntries).chain()
   .filter((fish) => fish.isPinned)
+  .reduce((memo, fish) => _.union(memo, [fish], fish.intuitionEntries), [])
   .map((fish) => fish.bait[0])
   .filter(x => x)
   .map(x => x.name)
